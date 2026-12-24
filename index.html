@@ -1,1 +1,339 @@
-# JSR_AI_AGENCY
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSR AI Agency — AI Voice Agents, WhatsApp API &amp; Custom Workflows</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#060a14',
+            surface: '#0c1324',
+            cyanGlow: '#00f0ff',
+            violetGlow: '#7c5cff',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #060a14;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(0, 240, 255, 0.13), transparent 45%),
+        radial-gradient(circle at 82% 26%, rgba(124, 92, 255, 0.15), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="hero-grid min-h-screen antialiased selection:bg-cyanGlow selection:text-slate-950">
+  <!-- Toast Feedback Box -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden glass px-4 py-3 rounded-xl text-sm font-medium text-white border border-cyanGlow/40 shadow-2xl"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyanGlow to-violetGlow flex items-center justify-center text-slate-950 font-extrabold text-sm">
+          JSR
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight text-white">JSR AI Agency</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#services" class="hover:text-cyanGlow transition-colors">Services</a>
+        <a href="#how-it-works" class="hover:text-cyanGlow transition-colors">How It Works</a>
+        <a href="#benefits" class="hover:text-cyanGlow transition-colors">Client Benefits</a>
+        <a href="#founder" class="hover:text-cyanGlow transition-colors">Founder</a>
+        <a href="#coverage-inquiry" class="hover:text-cyanGlow transition-colors">Coverage &amp; Inquiry</a>
+      </nav>
+      <a href="https://wa.me/916350620911" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyanGlow text-slate-950 font-semibold text-xs sm:text-sm hover:brightness-110 transition">
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-cyanGlow/30 text-cyanGlow text-xs font-semibold">
+          <i class="fa-solid fa-sparkles"></i>
+          AI Voice Agents • WhatsApp API • Custom AI Workflows
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          Autonomous AI Calling &amp; Lead Capture <span class="text-cyanGlow">24/7</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          JSR AI Agency builds inbound and outbound AI Voice Agents that place calls automatically, answer incoming inquiries, speak politely and naturally, qualify intent, and send complete call and lead details straight to the business owner on WhatsApp.
+        </p>
+        <div class="flex flex-wrap gap-3.5 pt-1">
+          <a href="#inquiry-card" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyanGlow to-violetGlow text-slate-950 font-bold text-sm hover:opacity-95 transition">
+            Send Inquiry
+          </a>
+          <a href="#benefits" class="px-6 py-3.5 rounded-xl glass text-white font-semibold text-sm border border-white/15 hover:border-cyanGlow/50 transition">
+            Explore Client Benefits
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 reveal">
+        <div class="glass rounded-3xl p-6 sm:p-7 border border-white/10 space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-widest text-cyanGlow font-semibold">AI Call &amp; Report Engine</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-medium">Live 24/7</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian/75 border border-white/5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-cyanGlow/15 text-cyanGlow flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-white text-sm">Inbound &amp; Outbound Calling</p>
+              <p class="text-xs text-slate-400 mt-0.5">Calls leads proactively and picks up inbound calls with polite, natural conversation.</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian/75 border border-white/5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-violetGlow/20 text-violetGlow flex items-center justify-center shrink-0">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-white text-sm">Instant Owner WhatsApp Report</p>
+              <p class="text-xs text-slate-400 mt-0.5">Sends caller name, requirement, budget, call summary, and next steps to WhatsApp.</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-obsidian/75 border border-white/5 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-white text-sm">Booking &amp; Workflow Sync</p>
+              <p class="text-xs text-slate-400 mt-0.5">Schedules demos, site visits, and CRM entries without manual follow-up delays.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-2xl mb-8 reveal">
+      <p class="text-xs uppercase tracking-widest text-cyanGlow font-semibold">Core Solutions</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">What JSR AI Agency Builds</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+        <div class="w-12 h-12 rounded-xl bg-cyanGlow/15 text-cyanGlow flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-headset"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">AI Voice Agents</h3>
+        <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+          Handles <strong>both inbound and outbound calls</strong>. Places calls on its own, answers customer queries politely, qualifies leads, and sends full call/lead reports to the owner on WhatsApp.
+        </p>
+      </div>
+      <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center text-xl mb-4">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">WhatsApp Business API</h3>
+        <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+          Delivers instant brochures, confirmations, links, and structured owner alerts right after every voice call or chat inquiry.
+        </p>
+      </div>
+      <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+        <div class="w-12 h-12 rounded-xl bg-violetGlow/20 text-violetGlow flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-diagram-project"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">Custom AI Workflows</h3>
+        <p class="text-slate-300 text-sm mt-2.5 leading-relaxed">
+          Automates CRM logging, lead scoring, reminders, and team handoffs so no prospect slips through the cracks.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed How It Works Overview -->
+  <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="glass rounded-3xl p-6 sm:p-10 border border-white/10 reveal">
+      <div class="max-w-3xl mb-8">
+        <p class="text-xs uppercase tracking-widest text-violetGlow font-semibold">System Workflow</p>
+        <h2 class="font-display text-3xl font-bold text-white mt-1">How the AI Automation System Works</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+          From the moment a lead arrives or a campaign list is uploaded, our AI Voice Agents and WhatsApp workflows operate end-to-end with polite conversation and real-time reporting.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-5 rounded-2xl bg-obsidian/75 border border-white/5">
+          <span class="text-cyanGlow font-display font-bold text-xs tracking-wider">STEP 01</span>
+          <h3 class="text-white font-semibold mt-1">Instant Trigger</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Incoming calls are answered immediately, and outbound lead lists enter the calling queue automatically.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-obsidian/75 border border-white/5">
+          <span class="text-cyanGlow font-display font-bold text-xs tracking-wider">STEP 02</span>
+          <h3 class="text-white font-semibold mt-1">Polite Two-Way Calling</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">The AI speaks naturally and respectfully, answers FAQs, handles objections, and qualifies buyer intent.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-obsidian/75 border border-white/5">
+          <span class="text-cyanGlow font-display font-bold text-xs tracking-wider">STEP 03</span>
+          <h3 class="text-white font-semibold mt-1">WhatsApp Owner Report</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Complete call summary, lead details, budget, and disposition are sent straight to the owner on WhatsApp.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-obsidian/75 border border-white/5">
+          <span class="text-cyanGlow font-display font-bold text-xs tracking-wider">STEP 04</span>
+          <h3 class="text-white font-semibold mt-1">Booking &amp; Follow-Up</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Qualified prospects receive calendar slots and automated WhatsApp confirmations so sales teams close faster.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client ROI & Benefits Grid -->
+  <section id="benefits" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-3xl mb-8 reveal">
+      <p class="text-xs uppercase tracking-widest text-cyanGlow font-semibold">Client ROI &amp; Benefits</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">How Clients Benefit With JSR AI Agency</h2>
+      <p class="text-slate-400 mt-2 text-sm sm:text-base">
+        Measurable revenue, speed, and cost advantages built for modern sales and service teams.
+      </p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Zero Missed Inbound Calls</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Captures 24/7 inquiries so paid ad traffic and organic callers never hit voicemail.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Speed-to-Lead Outbound Calling</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Calls new prospects within seconds while interest is highest, lifting conversion rates.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Lower Telecalling Overhead</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Reduces hiring, training, attrition, and payroll costs while scaling call capacity.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Real-Time WhatsApp Visibility</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Owners receive structured call notes, lead details, and urgency levels directly on WhatsApp.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Polite, Consistent Brand Tone</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Every caller gets patient, accurate, and courteous communication on every single call.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Higher Appointment Show-Ups</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Confirms bookings, coordinates reschedules, and sends timely WhatsApp reminders.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Dormant Lead Revival</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Re-engages old inquiries and past customers with polite outbound follow-up campaigns.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Pre-Qualified Sales Pipelines</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Filters budget, timeline, and fit before human closers join the conversation.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10 reveal">
+        <h3 class="text-white font-semibold">Elastic Campaign Scaling</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Absorbs launches, festive spikes, and sudden lead surges without queue bottlenecks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CEO & Founder Section (Only AI Builder Badge, Persistent Photo Upload + Reset) -->
+  <section id="founder" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="glass rounded-3xl p-6 sm:p-10 border border-white/10 reveal">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-obsidian">
+            <img
+              id="founder-photo"
+              src="https://placehold.co/600x750/0b1021/00f0ff?text=Ashwini+Kumar%0ACEO+%26+Founder"
+              alt="Ashwini Kumar - CEO & Founder, JSR AI Agency"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/600x750/0b1021/00f0ff?text=Ashwini+Kumar';"
+            />
+            <input type="file" id="founder-photo-input" accept="image/*" class="hidden" />
+            <div class="absolute top-3 right-3 z-20 flex items-center gap-2">
+              <button
+                type="button"
+                id="upload-photo-btn"
+                class="px-3.5 py-2 rounded-xl glass bg-obsidian/85 hover:bg-cyanGlow hover:text-slate-950 text-white text-xs font-semibold border border-white/20 transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-camera"></i>
+                Change Photo
+              </button>
+              <button
+                type="button"
+                id="reset-photo-btn"
+                class="px-3 py-2 rounded-xl glass bg-obsidian/85 hover:bg-rose-500 hover:text-white text-slate-200 text-xs font-semibold border border-white/20 transition flex items-center gap-1.5"
+                title="Reset or remove saved photo"
+              >
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset
+              </button>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent p-5">
+              <p class="font-display font-bold text-xl text-white">Ashwini Kumar</p>
+              <p class="text-xs uppercase tracking-widest text-cyanGlow mt-0.5">CEO &amp; Founder • JSR AI Agency</p>
+            </div>
+          </div>
+          <p id="photo-status" class="text-xs text-slate-400">Saved locally in this browser when uploaded.</p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyanGlow/10 border border-cyanGlow/30 text-cyanGlow text-xs font-semibold">
+            <i class="fa-solid fa-microchip"></i>
+            AI Builder
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ashwini Kumar</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            CEO &amp; Founder of JSR AI Agency, focused on engineering reliable inbound and outbound AI Voice Agents, WhatsApp Business API automations, and custom AI workflows that capture every lead and report outcomes directly to business owners.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-1">
+            <div class="p-4 rounded-2xl bg-obsidian/75 border border-white/5">
+              <p class="text-xs text-slate-400 uppercase tracking-wider">Core Focus</p>
+              <p class="text-white font-semibold mt-1">Voice AI &amp; Revenue Automation</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian/75 border border-white/5">
+              <p class="text-xs text-slate-400 uppercase tracking-wider">Reporting</p>
+              <p class="text-white font-semibold mt-1">Instant Owner WhatsApp Alerts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coverage & Cleanly Separated Send Inquiry Grid -->
+  <section id="coverage-inquiry" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Coverage Box (Exact 4 Options) -->
+      <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5 reveal">
+        <div>
